@@ -22,8 +22,10 @@ if ($LASTEXITCODE -ne 0)
 }
 
 Write-Host 'running tests'
-java -jar lib/junit-platform-console-standalone-1.11.4.jar execute --class-path 'out/main;out/test;src/test/resources' --include-engine junit-jupiter --select-class MainTest --select-class BackEndTest --select-class BackEndMarketplaceTest --select-class BackEndFileManagerTest --fail-if-no-tests --disable-banner --disable-ansi-colors --details flat > 'report/results.txt' 2>&1
+$ErrorActionPreference = 'Continue'
+java -jar lib/junit-platform-console-standalone-1.11.4.jar execute --class-path 'out/main;out/test;src/test/resources' --include-engine junit-jupiter --select-class MainTest --select-class BackEndTest --select-class BackEndMarketplaceTest --select-class BackEndFileManagerTest --select-class ErrorLoggerTest --select-class GameListingTest --select-class TransactionRecordTest --select-class UserAccountTest --select-class UserOwnsGameTest --fail-if-no-tests --disable-banner --disable-ansi-colors --details flat > 'report/results.txt' 2>&1
 $testExitCode = $LASTEXITCODE
+$ErrorActionPreference = 'Stop'
 
 if ($testExitCode -ne 0)
 {
