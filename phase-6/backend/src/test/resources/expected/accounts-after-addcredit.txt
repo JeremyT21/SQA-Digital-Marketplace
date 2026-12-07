@@ -1,0 +1,3 @@
+buyer           BS 000110.00
+seller          SS 000050.00
+END
